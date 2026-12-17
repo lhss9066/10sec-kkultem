@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0D0D" media="(prefers-color-scheme: dark)">
+<title>10초꿀템 마켓</title>
+<style>
+  :root{
+    --pad:16px;
+    --bg:#FFFFFF;
+    --bg-soft:#F6F5F3;
+    --ink:#0A0A0A;
+    --ink-2:#3A3A3A;
+    --muted:#8A8A8A;
+    --line:#EDEDED;
+    --line-2:#DCDCDC;
+    --accent:#E8552F;
+    --accent-soft:#FDECE7;
+    --chip:#F3F2F0;
+    --cta-bg:#0A0A0A;
+    --cta-ink:#FFFFFF;
+    --shadow:0 10px 24px -20px rgba(0,0,0,.6);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D0D0D;
+      --bg-soft:#151515;
+      --ink:#F5F2EF;
+      --ink-2:#D6D2CE;
+      --muted:#95928F;
+      --line:#262626;
+      --line-2:#333333;
+      --accent:#FF7A55;
+      --accent-soft:#2B1813;
+      --chip:#1C1C1C;
+      --cta-bg:#F5F2EF;
+      --cta-ink:#0D0D0D;
+      --shadow:0 12px 26px -20px rgba(0,0,0,.95);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overscroll-behavior-y:contain;
+  }
+  .app{
+    max-width:1120px;
+    margin:0 auto;
+    padding:18px var(--pad) calc(30px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:720px){
+    :root{--pad:24px}
+    .app{padding-top:24px}
+  }
+
+  /* ---------------- header ---------------- */
+  .hd{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;
+    gap:10px;
+  }
+  .logo{
+    width:42px;height:42px;border-radius:50%;
+    overflow:hidden;flex:none;display:block;
+    box-shadow:0 0 0 1px var(--line-2), var(--shadow);
+    background:var(--bg-soft);
+  }
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .idname{min-width:0}
+  h1{
+    margin:0;
+    font-family:'Black Han Sans','Pretendard',system-ui,sans-serif;
+    font-weight:400;
+    font-size:19px;
+    line-height:1.08;
+    letter-spacing:-.03em;
+    white-space:nowrap;
+  }
+  .handle{
+    margin:4px 0 0;
+    font-size:10.5px;
+    color:var(--muted);
+    letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .handle b{color:var(--ink-2);font-weight:700}
+  .src{
+    height:28px;padding:0 11px;
+    border:1.4px solid var(--ink);
+    border-radius:14px;
+    display:grid;place-items:center;
+    font-size:10.5px;font-weight:800;letter-spacing:-.02em;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .tag{
+    margin:14px 0 0;
+    font-size:18px;
+    line-height:1.36;
+    font-weight:800;
+    letter-spacing:-.045em;
+    word-break:keep-all;
+    max-width:22ch;
+  }
+  .tag em{font-style:normal;color:var(--accent)}
+  .tag .l1,.tag .l2{display:block}
+  .sub2{
+    margin:6px 0 0;
+    font-size:11.5px;
+    color:var(--muted);
+    letter-spacing:-.015em;
+    word-break:keep-all;
+  }
+  @media (min-width:720px){
+    .tag{font-size:21px;max-width:none}
+    .tag .l1,.tag .l2{display:inline}
+    .sub2{font-size:12px}
+  }
+
+  /* ---------------- sticky controls ---------------- */
+  .bar{
+    position:sticky;
+    top:0;
+    z-index:30;
+    margin-top:14px;
+    padding:9px 0 8px;
+  }
+  .bar::before{
+    content:"";
+    position:absolute;
+    inset:0 calc(-1 * var(--pad));
+    background:var(--bg);
+    z-index:-1;
+    border-bottom:1px solid transparent;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .bar.stuck::before{
+    border-bottom-color:var(--line);
+    box-shadow:0 10px 18px -18px rgba(0,0,0,.5);
+  }
+  .search{
+    position:relative;
+    display:flex;align-items:center;gap:8px;
+    height:44px;
+    padding:0 12px;
+    background:var(--bg-soft);
+    border:1.4px solid transparent;
+    border-radius:13px;
+    transition:border-color .16s, background .16s;
+  }
+  .search:focus-within{border-color:var(--ink);background:var(--bg)}
+  .search .ico{flex:none;color:var(--muted);display:block}
+  #q{
+    flex:1;min-width:0;
+    border:0;outline:0;background:transparent;
+    color:var(--ink);
+    font:inherit;font-size:13.5px;
+    padding:0;
+    -webkit-appearance:none;appearance:none;
+  }
+  #q::placeholder{color:var(--muted);opacity:.9}
+  /* iOS 는 16px 미만 입력창에 포커스하면 화면을 확대하므로 아이폰에서만 키운다 */
+  @supports (-webkit-touch-callout: none){
+    #q{font-size:16px}
+  }
+  #q::-webkit-search-cancel-button{display:none}
+  .clear{
+    flex:none;border:0;cursor:pointer;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--line-2);color:var(--bg);
+    font-size:13px;line-height:1;
+    display:grid;place-items:center;padding:0 0 1px;
+  }
+  .clear[hidden]{display:none}
+  .bar{
+    display:block;
+  }
+  @media (min-width:720px){
+    .bar{display:flex;align-items:center;gap:12px}
+    .bar .search{flex:0 0 380px}
+    .bar .tabs{margin:0;padding:0}
+  }
+  .tabs{
+    display:flex;
+    gap:6px;
+    margin:9px calc(-1 * var(--pad)) 0;
+    padding:0 var(--pad) 1px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    min-width:0;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;
+    display:inline-flex;align-items:center;gap:5px;
+    height:31px;
+    padding:0 12px;
+    border:1.4px solid var(--line-2);
+    border-radius:999px;
+    background:transparent;
+    color:var(--ink-2);
+    font:inherit;font-size:12px;font-weight:700;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .16s, color .16s, border-color .16s, transform .1s;
+  }
+  .tab b{
+    font-family:'Barlow Condensed','Pretendard',sans-serif;
+    font-weight:600;font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--muted);
+  }
+  .tab:active{transform:scale(.97)}
+  .tab.is-on{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--bg);
+  }
+  .tab.is-on b{color:var(--bg);opacity:.6}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .reel:focus-visible,.cta:focus-visible,.cp:focus-visible,.clear:focus-visible,
+  .empty button:focus-visible,.empty a:focus-visible,.ask:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  /* ---------------- count line ---------------- */
+  .count{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin:14px 1px 9px;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:-.01em;
+  }
+  .count b{color:var(--ink);font-weight:800}
+
+  /* ---------------- grid ---------------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 9px;
+  }
+  .grid[hidden]{display:none}
+  @media (min-width:560px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px} }
+  @media (min-width:1024px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px} }
+
+  .card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    animation:rise .28s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .card{animation:none}
+  }
+
+  /* reel tile */
+  .reel{
+    position:relative;
+    display:block;
+    width:100%;
+    aspect-ratio:9 / 16;
+    border:0;
+    padding:0;
+    margin:0;
+    border-radius:14px;
+    overflow:hidden;
+    background:#141414;
+    color:#fff;
+    text-align:left;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:var(--shadow);
+  }
+  .reel>img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;display:block;
+  }
+  .reel .ov{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,
+      rgba(0,0,0,.30) 0%,
+      rgba(0,0,0,0) 24%,
+      rgba(0,0,0,0) 42%,
+      rgba(0,0,0,.52) 74%,
+      rgba(0,0,0,.90) 100%);
+  }
+  .dur{
+    position:absolute;right:7px;top:7px;
+    height:19px;padding:0 6px;
+    border-radius:5px;
+    background:rgba(0,0,0,.5);
+    -webkit-backdrop-filter:blur(4px);
+            backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.16);
+    color:#fff;
+    font-family:'Barlow Condensed','Pretendard',sans-serif;
+    font-size:11px;font-weight:600;letter-spacing:.06em;
+    display:grid;place-items:center;
+  }
+  .play{
+    position:absolute;left:50%;top:41%;
+    transform:translate(-50%,-50%);
+    width:40px;height:40px;
+    border-radius:50%;
+    background:rgba(255,255,255,.20);
+    border:1px solid rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(3px);
+            backdrop-filter:blur(3px);
+    display:grid;place-items:center;
+    transition:transform .18s ease;
+  }
+  .play svg{display:block;margin-left:2px}
+  .reel:active .play{transform:translate(-50%,-50%) scale(.9)}
+  .over{
+    position:absolute;left:9px;right:9px;bottom:9px;
+  }
+  .hk{
+    margin:0;
+    font-family:'Black Han Sans','Pretendard',sans-serif;
+    font-weight:400;
+    font-size:clamp(14px, 2.2vw + 4px, 16px);
+    line-height:1.28;
+    letter-spacing:-.02em;
+    color:#fff;
+    text-shadow:0 1px 10px rgba(0,0,0,.55);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    word-break:keep-all;
+  }
+  .who{
+    display:flex;align-items:center;gap:4px;
+    margin-top:6px;
+    min-width:0;
+  }
+  .who img{
+    width:14px;height:14px;border-radius:50%;
+    flex:none;display:block;
+    box-shadow:0 0 0 1px rgba(255,255,255,.55);
+  }
+  .who span{
+    font-size:9px;
+    color:rgba(255,255,255,.80);
+    letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* card body */
+  .bd{
+    display:flex;flex-direction:column;
+    flex:1;
+    padding:9px 2px 0;
+    min-width:0;
+  }
+  .row1{
+    display:flex;align-items:center;gap:6px;
+    min-width:0;
+  }
+  .cat{
+    flex:1;min-width:0;
+    font-size:9.5px;font-weight:800;
+    color:var(--accent);
+    letter-spacing:.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .cp{
+    flex:none;
+    display:inline-flex;align-items:center;gap:3px;
+    height:22px;padding:0 6px;
+    border:1.2px solid var(--line-2);
+    border-radius:6px;
+    background:transparent;
+    color:var(--muted);
+    font:inherit;font-size:9px;font-weight:700;
+    letter-spacing:-.01em;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cp svg{display:block}
+  .cp.done{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .nm{
+    margin:5px 0 0;
+    min-height:calc(2 * 1.36 * 12.5px);
+    font-size:12.5px;
+    line-height:1.36;
+    font-weight:700;
+    letter-spacing:-.035em;
+    word-break:keep-all;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    -webkit-user-select:text;
+    user-select:text;
+  }
+  .meta{
+    margin:4px 0 0;
+    font-size:10px;
+    color:var(--muted);
+    letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .cta{
+    margin-top:auto;
+    padding-top:0;
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    width:100%;height:33px;
+    border:0;border-radius:9px;
+    background:var(--cta-bg);
+    color:var(--cta-ink);
+    font:inherit;font-size:11px;font-weight:800;
+    letter-spacing:-.02em;
+    text-decoration:none;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:opacity .16s, transform .1s;
+  }
+  .cta:active{transform:scale(.985)}
+  .meta{padding-bottom:9px}
+  .cta svg{flex:none;display:block;margin-top:.5px}
+  .cta .flag{
+    font-size:8.5px;font-weight:700;
+    padding:1px 4px;border-radius:4px;
+    background:var(--accent);color:#fff;
+    letter-spacing:0;
+  }
+  .copybox{
+    margin-top:7px;
+    padding:7px 8px;
+    border:1.2px dashed var(--line-2);
+    border-radius:8px;
+    background:var(--bg-soft);
+  }
+  .copybox[hidden]{display:none}
+  .copytxt{
+    margin:0;
+    font-size:10.5px;
+    line-height:1.45;
+    color:var(--ink-2);
+    word-break:keep-all;
+    -webkit-user-select:text;
+    user-select:text;
+    -webkit-touch-callout:default;
+  }
+  .hint{
+    display:block;
+    margin-top:3px;
+    font-size:9px;
+    color:var(--muted);
+  }
+
+  /* ---------------- empty ---------------- */
+  .empty{
+    text-align:center;
+    padding:40px 18px 34px;
+    border:1.4px dashed var(--line-2);
+    border-radius:16px;
+    color:var(--muted);
+  }
+  .empty svg{margin:0 auto 10px;display:block;opacity:.5}
+  .empty p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+  .empty .why2{margin-top:5px;font-size:11px;color:var(--muted)}
+  .empty .acts{
+    display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
+    margin-top:15px;
+  }
+  .empty button,.empty a{
+    display:inline-flex;align-items:center;gap:4px;
+    height:33px;padding:0 13px;
+    border-radius:999px;
+    font:inherit;font-size:11.5px;font-weight:800;
+    text-decoration:none;cursor:pointer;
+    letter-spacing:-.02em;
+  }
+  .empty button{border:0;background:var(--ink);color:var(--bg)}
+  .empty a{border:1.4px solid var(--line-2);color:var(--ink)}
+
+  /* ---------------- footer ---------------- */
+  .foot{
+    margin-top:30px;
+    max-width:760px;
+    padding-top:18px;
+    border-top:1.4px solid var(--line);
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.65;
+    word-break:keep-all;
+  }
+  .stamp{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:10px;
+    color:var(--ink);
+    font-size:12.5px;font-weight:800;
+    letter-spacing:-.03em;
+  }
+  .stamp img{width:20px;height:20px;border-radius:50%;display:block}
+  .foot p{margin:0 0 6px}
+  .disclosure{
+    margin:10px 0 !important;
+    padding:9px 10px;
+    color:var(--ink-2);
+    background:var(--chip);
+    border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;
+  }
+  .linknote b{color:var(--ink-2);font-weight:700}
+  .ask{
+    display:inline-flex;align-items:center;gap:5px;
+    margin-top:8px;
+    color:var(--accent);
+    font-weight:800;
+    text-decoration:none;
+    border-bottom:1.4px solid var(--accent);
+    padding-bottom:1px;
+  }
+
+  /* ---------------- toast ---------------- */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    max-width:calc(100vw - 32px);
+    padding:11px 16px;
+    border-radius:999px;
+    background:var(--ink);
+    color:var(--bg);
+    font-size:12.5px;font-weight:700;
+    line-height:1.35;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s, transform .2s;
+    z-index:80;
+    box-shadow:0 14px 30px -14px rgba(0,0,0,.6);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <span class="logo"><img src="logo.png" alt="10초꿀템 로고"></span>
+    <div class="idname">
+      <h1>10초꿀템 마켓</h1>
+      <p class="handle">@10sec_kkultem · 릴스 <b id="reelCount">5</b>편</p>
+    </div>
+    <span class="src" aria-hidden="true">스레드</span>
+  </header>
+
+  <p class="tag"><span class="l1">스레드에서 본 <em>10초 꿀템</em>,</span> <span class="l2">바로 찾기</span></p>
+  <p class="sub2" id="sub2">쿠팡 링크는 연결 준비 중 · 제품명을 복사해 찾아보세요</p>
+
+  <div class="bar" id="bar">
+    <div class="search">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.6" cy="10.6" r="6.6"></circle><path d="M15.6 15.6 21 21"></path>
+      </svg>
+      <input id="q" type="search" placeholder="제품 이름으로 찾기 · 예) 연어" aria-label="제품 이름 검색" autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="clearQ" type="button" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="카테고리"></div>
+  </div>
+
+  <p class="count" id="count"></p>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="empty" id="empty" hidden>
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="4"></rect>
+      <path d="M10 9.5v5l4.5-2.5z"></path>
+    </svg>
+    <p id="emptyTitle">찾는 꿀템이 아직 없어요</p>
+    <p class="why2" id="emptyWhy">다른 말로 한 번 찾아볼까요?</p>
+    <div class="acts">
+      <button type="button" id="resetAll">전체 릴스 보기</button>
+      <a href="prompt:10초꿀템 마켓에 새 꿀템 하나 추가해줘">꿀템 추가 요청</a>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="stamp"><img src="logo.png" alt="">10초꿀템 · @10sec_kkultem</div>
+    <p>상품명·중량·보관 방법은 각 브랜드 상품 페이지에서 그대로 옮겨 적었어요. 사진도 실제 상품 사진이에요.</p>
+    <p>가격과 재고는 바뀔 수 있어서 이 페이지에는 넣지 않았어요. 링크에서 확인해 주세요.</p>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="linknote" id="linkNote">쿠팡 파트너스 링크는 <b>tokki3</b> 채널로 연결 준비 중이에요. 연결되면 카드의 <b>쿠팡에서 보기</b> 자리에서 바로 열려요.</p>
+    <p>상품 정보 확인 2026.12.17</p>
+    <a class="ask" href="prompt:10초꿀템 마켓에 새 꿀템 하나 추가해줘">새 꿀템 추가 요청하기 →</a>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ─────────────────────────────────────────────────────────────
+     상품 데이터
+     · 쿠팡 상품 페이지에서 확인한 이름·중량·보관 방법만 넣었습니다.
+     · 가격은 넣지 않았습니다(쿠팡에서 확인).
+     · link 는 쿠팡 파트너스(tokki3) 링크 자리입니다.
+       링크가 들어오면 그 카드의 사진과 '쿠팡에서 보기'가
+       바로 실제 링크로 열립니다.  예)
+       link:"https://link.coupang.com/a/XXXXXXX"
+     ───────────────────────────────────────────────────────────── */
+  var ITEMS = [
+    {
+      key:"salmon_steak",
+      cat:"고기·수산",
+      name:"동원 노르웨이 연어 스테이크 500g",
+      copy:"동원 노르웨이 연어 스테이크 500g (냉동)",
+      hook:"야식 참기 힘들 때",
+      dur:"0:15",
+      desc:"겉만 노릇하게 구우면 되는 연어 스테이크예요. 레몬·허브를 곁들이면 근사해져요.",
+      facts:["500g","냉동"],
+      tagline:"두툼하게 잘라 팬에 5~6분이면 완성",
+      img:"img/reel_salmon_steak.jpg",
+      alt:"검은 접시에 담긴 구운 연어 스테이크"
+    },
+    {
+      key:"salmon",
+      cat:"고기·수산",
+      name:"쌜모네키친 노르웨이산 오로라 생연어 횟감 300g",
+      copy:"쌜모네키친 노르웨이산 오로라 생연어 횟감 (냉장) 300g",
+      hook:"집에서 먹는 생연어",
+      dur:"0:12",
+      desc:"노르웨이산 생연어를 냉장으로 담아 와서 손질 없이 그대로 먹기 좋아요.",
+      facts:["300g","냉장"],
+      tagline:"해동 없이 바로 꺼내 먹는 도톰한 횟감",
+      img:"img/reel_salmon.jpg",
+      alt:"접시에 담긴 노르웨이산 생연어 필렛"
+    },
+    {
+      key:"beef",
+      cat:"고기·수산",
+      name:"육백점 호주산 부채살 스테이크 300g",
+      copy:"육백점 호주산 부채살 스테이크 300g (냉장)",
+      hook:"10초면 굽는 부채살",
+      dur:"0:09",
+      desc:"기름이 과하지 않고 씹는 맛이 좋아요. 소금·후추만 뿌려 구우면 스테이크가 돼요.",
+      facts:["300g","냉장"],
+      tagline:"진공 포장이라 꺼내서 바로 굽기",
+      img:"img/reel_beef.jpg",
+      alt:"도마 위에 놓인 호주산 부채살 스테이크"
+    },
+    {
+      key:"chicken",
+      cat:"고기·수산",
+      name:"하림 냉장 닭가슴살 오리지널 100g",
+      copy:"하림 냉장 닭가슴살 오리지널 100g",
+      hook:"닭가슴살 안 질리게",
+      dur:"0:07",
+      desc:"해동 없이 바로 꺼내 굽기만 하면 되는 담백한 생닭가슴살이에요.",
+      facts:["100g","냉장"],
+      tagline:"한 팩 100g, 팬·에어프라이어 모두 OK",
+      img:"img/reel_chicken.jpg",
+      alt:"접시에 담긴 냉장 닭가슴살 슬라이스"
+    },
+    {
+      key:"eomuk",
+      cat:"간편식",
+      name:"삼진어묵 [냉동] 옛날모듬어묵 플러스 1,103g",
+      copy:"삼진어묵 [냉동] 옛날모듬어묵 플러스 1,103g",
+      hook:"비 오는 날 어묵탕",
+      dur:"0:11",
+      desc:"물 끓여 넣기만 하면 어묵탕이 돼요. 겨울 저녁 국물 요리로 딱이에요.",
+      facts:["1,103g","냉동"],
+      tagline:"어묵 12종 + 멸치맛 스프 2개입",
+      img:"img/reel_eomuk.jpg",
+      alt:"냄비에 담긴 어묵탕과 꼬치 어묵"
+    }
+  ];
+
+  /* 카테고리 탭 — 상품이 없는 카테고리도 탭에 남겨 둡니다(빈 상태 안내). */
+  var CATS = ["전체","고기·수산","간편식","주방·생활"];
+
+  var LINK_READY = ITEMS.some(function(it){ return !!it.link; });
+
+  var grid = document.getElementById("grid");
+  var tabsEl = document.getElementById("tabs");
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+  var emptyTitle = document.getElementById("emptyTitle");
+  var emptyWhy = document.getElementById("emptyWhy");
+  var qEl = document.getElementById("q");
+  var clearBtn = document.getElementById("clearQ");
+  var bar = document.getElementById("bar");
+  var toastEl = document.getElementById("toast");
+  var sub2 = document.getElementById("sub2");
+  var linkNote = document.getElementById("linkNote");
+
+  var activeCat = "전체";
+  var query = "";
+  var toastTimer = null;
+  var doneTimers = {};
+
+  document.getElementById("reelCount").textContent = String(ITEMS.length);
+
+  if(LINK_READY){
+    sub2.textContent = "영상 속 꿀템을 탭하면 쿠팡 상품으로 이동해요";
+    linkNote.innerHTML = "쿠팡 파트너스 링크는 <b>tokki3</b> 채널로 연결되어 있어요.";
+  }
+
+  function norm(s){
+    return (s || "").toLowerCase().replace(/\s+/g, "");
+  }
+
+  function countFor(cat){
+    if(cat === "전체") return ITEMS.length;
+    return ITEMS.filter(function(it){ return it.cat === cat; }).length;
+  }
+
+  /* ---------- tabs ---------- */
+  CATS.forEach(function(cat){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (cat === "전체" ? " is-on" : "");
+    b.dataset.cat = cat;
+    b.setAttribute("aria-pressed", cat === "전체" ? "true" : "false");
+    b.appendChild(document.createTextNode(cat));
+    var n = document.createElement("b");
+    n.textContent = String(countFor(cat)).padStart(2, "0");
+    b.appendChild(n);
+    b.addEventListener("click", function(){
+      activeCat = cat;
+      Array.prototype.forEach.call(tabsEl.children, function(el){
+        var on = el.dataset.cat === cat;
+        el.classList.toggle("is-on", on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if(b.scrollIntoView){
+        try{ b.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); }catch(e){}
+      }
+      render();
+    });
+    tabsEl.appendChild(b);
+  });
+
+  /* ---------- match ---------- */
+  function matches(it){
+    if(activeCat !== "전체" && it.cat !== activeCat) return false;
+    var q = norm(query);
+    if(!q) return true;
+    var hay = norm([it.name, it.hook, it.cat, it.desc, it.tagline, it.facts.join(" ")].join(" "));
+    return hay.indexOf(q) !== -1;
+  }
+
+  /* ---------- card ---------- */
+  function iconArrow(color){
+    return '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="' + color +
+      '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8.5 7H17v8.5"></path></svg>';
+  }
+
+  function card(it){
+    var el = document.createElement("article");
+    el.className = "card";
+
+    /* --- 9:16 릴스 타일 --- */
+    var tile;
+    if(it.link){
+      tile = document.createElement("a");
+      tile.href = it.link;
+      tile.target = "_blank";
+      tile.rel = "noopener noreferrer";
+    } else {
+      tile = document.createElement("button");
+      tile.type = "button";
+    }
+    tile.className = "reel";
+    tile.setAttribute("aria-label", it.name + " — 쿠팡에서 보기");
+
+    var img = document.createElement("img");
+    img.src = it.img;
+    img.alt = it.alt;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 720;
+    img.height = 1280;
+    tile.appendChild(img);
+
+    var ov = document.createElement("span");
+    ov.className = "ov";
+    tile.appendChild(ov);
+
+    var dur = document.createElement("span");
+    dur.className = "dur";
+    dur.textContent = it.dur;
+    tile.appendChild(dur);
+
+    var play = document.createElement("span");
+    play.className = "play";
+    play.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"></path></svg>';
+    tile.appendChild(play);
+
+    var over = document.createElement("span");
+    over.className = "over";
+    var hk = document.createElement("span");
+    hk.className = "hk";
+    hk.textContent = it.hook;
+    var who = document.createElement("span");
+    who.className = "who";
+    var av = document.createElement("img");
+    av.src = "logo.png";
+    av.alt = "";
+    var wh = document.createElement("span");
+    wh.textContent = "@10sec_kkultem";
+    who.appendChild(av);
+    who.appendChild(wh);
+    over.appendChild(hk);
+    over.appendChild(who);
+    tile.appendChild(over);
+
+    /* --- 본문 --- */
+    var bd = document.createElement("div");
+    bd.className = "bd";
+
+    var row1 = document.createElement("div");
+    row1.className = "row1";
+    var cat = document.createElement("span");
+    cat.className = "cat";
+    cat.textContent = it.cat;
+    var cp = document.createElement("button");
+    cp.type = "button";
+    cp.className = "cp";
+    cp.setAttribute("aria-label", it.name + " 제품명 복사");
+    cp.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"></path></svg><span>복사</span>';
+    row1.appendChild(cat);
+    row1.appendChild(cp);
+
+    var name = document.createElement("h2");
+    name.className = "nm";
+    name.textContent = it.name;
+
+    var meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = it.facts.join(" · ");
+
+    var copybox = document.createElement("div");
+    copybox.className = "copybox";
+    copybox.hidden = true;
+    var ctext = document.createElement("p");
+    ctext.className = "copytxt";
+    ctext.tabIndex = 0;
+    ctext.textContent = it.copy;
+    var hint = document.createElement("span");
+    hint.className = "hint";
+    hint.textContent = "길게 눌러 복사할 수 있어요";
+    copybox.appendChild(ctext);
+    copybox.appendChild(hint);
+
+    /* CTA */
+    var cta;
+    if(it.link){
+      cta = document.createElement("a");
+      cta.href = it.link;
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+      cta.className = "cta";
+      cta.innerHTML = "쿠팡에서 보기 " + iconArrow("currentColor");
+    } else {
+      cta = document.createElement("button");
+      cta.type = "button";
+      cta.className = "cta";
+      cta.innerHTML = '<span>쿠팡에서 보기</span><span class="flag">링크 준비 중</span>';
+    }
+
+    function revealCopyBox(){
+      copybox.hidden = false;
+    }
+
+    function onBuy(){
+      if(it.link) return;                 /* 링크가 있으면 <a>가 직접 엽니다 */
+      var ok = tryCopy(it.copy);
+      revealCopyBox();
+      if(ok){
+        toast("링크 연결 전이에요 · 제품명을 복사했어요");
+        flashCopyBtn();
+      } else {
+        toast("제품명을 길게 눌러 복사해 주세요");
+        try{ ctext.focus({preventScroll:true}); }catch(e){}
+      }
+    }
+
+    var cpLabel = cp.querySelector("span");
+
+    function flashCopyBtn(){
+      cp.classList.add("done");
+      if(cpLabel) cpLabel.textContent = "됨";
+      clearTimeout(doneTimers[it.key]);
+      doneTimers[it.key] = setTimeout(function(){
+        cp.classList.remove("done");
+        if(cpLabel) cpLabel.textContent = "복사";
+      }, 1600);
+    }
+    cp.addEventListener("click", function(){
+      var ok = tryCopy(it.copy);
+      revealCopyBox();
+      if(ok){
+        flashCopyBtn();
+        toast("제품명을 복사했어요 · 쿠팡에서 붙여넣기");
+      } else {
+        toast("제품명을 길게 눌러 복사해 주세요");
+        try{ ctext.focus({preventScroll:true}); }catch(e){}
+      }
+    });
+
+    if(tile.tagName === "BUTTON"){
+      tile.addEventListener("click", onBuy);
+      cta.addEventListener("click", onBuy);
+    }
+
+    bd.appendChild(row1);
+    bd.appendChild(name);
+    bd.appendChild(meta);
+    bd.appendChild(cta);
+    bd.appendChild(copybox);
+
+    el.appendChild(tile);
+    el.appendChild(bd);
+    return el;
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var list = ITEMS.filter(matches);
+    grid.textContent = "";
+    list.forEach(function(it){ grid.appendChild(card(it)); });
+
+    var label = query.trim() ? "검색 결과" : (activeCat === "전체" ? "릴스" : activeCat + " 릴스");
+    countEl.innerHTML = "";
+    var left = document.createElement("span");
+    left.innerHTML = label + " <b>" + list.length + "</b>" + (query.trim() ? "개" : "편");
+    var right = document.createElement("span");
+    right.textContent = "가격은 쿠팡에서";
+    countEl.appendChild(left);
+    countEl.appendChild(right);
+
+    var none = list.length === 0;
+    emptyEl.hidden = !none;
+    grid.hidden = none;
+
+    if(none){
+      if(query.trim()){
+        emptyTitle.textContent = "검색 결과가 없어요";
+        emptyWhy.textContent = "다른 말로 한 번 찾아볼까요?";
+      } else if(activeCat === "주방·생활"){
+        emptyTitle.textContent = "주방·생활 꿀템은 아직 없어요";
+        emptyWhy.textContent = "다음 업데이트에서 채울게요. 지금은 고기·수산, 간편식을 봐 주세요.";
+      } else {
+        emptyTitle.textContent = "이 카테고리는 아직 비어 있어요";
+        emptyWhy.textContent = "전체 릴스에서 오늘의 꿀템을 볼 수 있어요.";
+      }
+    }
+  }
+
+  /* ---------- search ---------- */
+  qEl.addEventListener("input", function(){
+    query = qEl.value;
+    clearBtn.hidden = query.length === 0;
+    render();
+  });
+  clearBtn.addEventListener("click", function(){
+    qEl.value = "";
+    query = "";
+    clearBtn.hidden = true;
+    qEl.focus();
+    render();
+  });
+  document.getElementById("resetAll").addEventListener("click", function(){
+    activeCat = "전체";
+    query = "";
+    qEl.value = "";
+    clearBtn.hidden = true;
+    Array.prototype.forEach.call(tabsEl.children, function(el){
+      var on = el.dataset.cat === "전체";
+      el.classList.toggle("is-on", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- helpers ---------- */
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2400);
+  }
+
+  function tryCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;";
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ---------- sticky shade ---------- */
+  function onScroll(){
+    bar.classList.toggle("stuck", window.scrollY > 4);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  render();
+  onScroll();
+})();
+</script>
+</body>
+</html>
