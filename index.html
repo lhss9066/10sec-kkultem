@@ -300,6 +300,17 @@
     font-size:11px;font-weight:600;letter-spacing:.06em;
     display:grid;place-items:center;
   }
+  .num{
+    position:absolute;left:7px;top:7px;
+    height:22px;padding:0 7px;
+    border-radius:6px;
+    background:#fff;
+    color:var(--ink);
+    font-family:'Barlow Condensed','Pretendard',sans-serif;
+    font-size:14px;font-weight:700;letter-spacing:.05em;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.28);
+  }
   .play{
     position:absolute;left:50%;top:41%;
     transform:translate(-50%,-50%);
@@ -561,7 +572,7 @@
       <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
         <circle cx="10.6" cy="10.6" r="6.6"></circle><path d="M15.6 15.6 21 21"></path>
       </svg>
-      <input id="q" type="search" placeholder="제품 이름으로 찾기 · 예) 연어" aria-label="제품 이름 검색" autocomplete="off" enterkeyhint="search">
+      <input id="q" type="search" placeholder="제품 이름·번호로 찾기 · 예) 연어, 11" aria-label="제품 이름 또는 번호 검색" autocomplete="off" enterkeyhint="search">
       <button class="clear" id="clearQ" type="button" aria-label="검색어 지우기" hidden>×</button>
     </div>
     <div class="tabs" id="tabs" role="group" aria-label="카테고리"></div>
@@ -590,7 +601,7 @@
     <p>가격과 재고는 바뀔 수 있어서 이 페이지에는 넣지 않았어요. 링크에서 확인해 주세요.</p>
     <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p class="linknote" id="linkNote">쿠팡 파트너스 링크는 <b>tokki3</b> 채널로 연결 준비 중이에요. 연결되면 카드의 <b>쿠팡에서 보기</b> 자리에서 바로 열려요.</p>
-    <p>상품 정보 확인 2026.12.18</p>
+    <p>상품 정보 확인 2026.12.19</p>
     <a class="ask" href="https://www.threads.net/@10sec_kkultem">@10sec_kkultem 스레드 보기 →</a>
   </footer>
 
@@ -644,7 +655,7 @@
       "tagline": "해동 없이 바로 꺼내 먹는 도톰한 횟감",
       "img": "img/reel_salmon.jpg",
       "alt": "접시에 담긴 노르웨이산 생연어 필렛",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb0CgJeS"
     },
     {
       "key": "beef",
@@ -678,7 +689,7 @@
       "tagline": "한 팩 100g, 팬·에어프라이어 모두 OK",
       "img": "img/reel_chicken.jpg",
       "alt": "접시에 담긴 냉장 닭가슴살 슬라이스",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb0H5EZM"
     },
     {
       "key": "pork_belly",
@@ -695,7 +706,7 @@
       "tagline": "도드람한돈 1등급, 구이용 두께",
       "img": "img/reel_pork_belly.jpg",
       "alt": "도드람한돈 삼겹살 구이용 냉장 포장",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb0Mguho"
     },
     {
       "key": "chicken_leg",
@@ -712,7 +723,7 @@
       "tagline": "뼈 없이 손질된 닭다리살 정육",
       "img": "img/reel_chicken_leg.jpg",
       "alt": "하림 자연실록 닭다리살 정육 냉장 팩",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb0Pieqa"
     },
     {
       "key": "mackerel",
@@ -729,7 +740,7 @@
       "tagline": "가시 제거한 순살, 굽기만 하면 완성",
       "img": "img/reel_mackerel.jpg",
       "alt": "고등어밥상 오렌지라벨 냉동 포장과 접시",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb0UIEG4"
     },
     {
       "key": "abalone",
@@ -746,7 +757,7 @@
       "tagline": "세척솔·버터 5개까지 함께",
       "img": "img/reel_abalone.jpg",
       "alt": "접시에 담긴 완도 활전복",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb00xArY"
     },
     {
       "key": "squid",
@@ -763,7 +774,7 @@
       "tagline": "손질된 통오징어, 해동만 하면",
       "img": "img/reel_squid.jpg",
       "alt": "흰 접시에 담긴 손질 통오징어",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb04qOBw"
     },
     {
       "key": "beef_soup_meat",
@@ -780,7 +791,7 @@
       "tagline": "잘라 나온 국거리, 바로 넣기",
       "img": "img/reel_beef_soup_meat.jpg",
       "alt": "미트엔조이 호주산 소고기 국거리 냉장 팩",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb07aXCe"
     },
     {
       "key": "eomuk",
@@ -797,7 +808,7 @@
       "tagline": "어묵 12종 + 멸치맛 스프 2개입",
       "img": "img/reel_eomuk.jpg",
       "alt": "냄비에 담긴 어묵탕과 꼬치 어묵",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1cSY1c"
     },
     {
       "key": "gyoza",
@@ -814,7 +825,7 @@
       "tagline": "찜·군만두 다 되는 기본 만두",
       "img": "img/reel_gyoza.jpg",
       "alt": "비비고 왕교자 냉동 봉지",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1f9wBw"
     },
     {
       "key": "jinramen",
@@ -831,7 +842,7 @@
       "tagline": "계란 하나면 든든한 한 끼",
       "img": "img/reel_jinramen.jpg",
       "alt": "진라면 매운맛 멀티팩 여러 봉지",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1j2KK4"
     },
     {
       "key": "ashley_chicken",
@@ -848,7 +859,7 @@
       "tagline": "통살 그대로, 에어프라이어에 10분",
       "img": "img/reel_ashley_chicken.jpg",
       "alt": "애슐리 오리지널 통살 치킨 냉동 봉지",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1ouuya"
     },
     {
       "key": "sagol_tang",
@@ -865,7 +876,7 @@
       "tagline": "끓일 필요 없이 데우기만",
       "img": "img/reel_sagol_tang.jpg",
       "alt": "양반 진국 사골곰탕 봉지 여러 개",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1ucvW8"
     },
     {
       "key": "jwipo",
@@ -882,7 +893,7 @@
       "tagline": "두툼하게 썰어 구워도 쫄깃",
       "img": "img/reel_jwipo.jpg",
       "alt": "접시에 수북이 담긴 참 쥐포",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1yS3bM"
     },
     {
       "key": "sajo_tuna",
@@ -899,7 +910,7 @@
       "tagline": "캔오프너 없이 손으로 따는 참치",
       "img": "img/reel_sajo_tuna.jpg",
       "alt": "사조참치 살코기 캔 여러 개",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1KrrQ4"
     },
     {
       "key": "ashley_rice",
@@ -916,7 +927,7 @@
       "tagline": "3종 4봉씩, 프라이팬에 7분",
       "img": "img/reel_ashley_rice.jpg",
       "alt": "애슐리 볶음밥 3종 냉동 포장",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOb1OjZn2"
     },
     {
       "key": "cupbap",
@@ -933,7 +944,7 @@
       "tagline": "물만 부으면 되는 한 끼 10종",
       "img": "img/reel_cupbap.jpg",
       "alt": "오뚜기 컵밥 여러 종류가 쌓인 모습",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcr7IycK"
     },
     {
       "key": "corn_dog",
@@ -950,7 +961,7 @@
       "tagline": "치즈 늘어나는 모짜, 8개입",
       "img": "img/reel_corn_dog.jpg",
       "alt": "모짜 핫도그와 명랑핫도그 포장",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsdAhEa"
     },
     {
       "key": "chicken_steak",
@@ -967,7 +978,7 @@
       "tagline": "데우기 1분, 단백질 한 끼",
       "img": "img/reel_chicken_steak.jpg",
       "alt": "맛있닭 닭가슴살 스테이크 냉동 포장과 접시",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsjii28"
     },
     {
       "key": "konjac_rice",
@@ -984,7 +995,7 @@
       "tagline": "전자레인지 2분, 43칼로리",
       "img": "img/reel_konjac_rice.jpg",
       "alt": "한채원 밥대신 43칼로리 곤약 즉석밥 용기",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsnHe9I"
     },
     {
       "key": "selec_shake",
@@ -1001,7 +1012,7 @@
       "tagline": "물에 타서 마시는 프로틴",
       "img": "img/reel_selec_shake.jpg",
       "alt": "셀렉스 프로틴 오리지널 스틱 여러 개",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsth35E"
     },
     {
       "key": "greek_yogurt",
@@ -1018,7 +1029,7 @@
       "tagline": "당 없이 꾸덕한 플레인",
       "img": "img/reel_greek_yogurt.jpg",
       "alt": "매일바이오 그릭요거트 통과 그릇",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsy9Nw4"
     },
     {
       "key": "protein_bar",
@@ -1035,7 +1046,7 @@
       "tagline": "쫀득한 피넛카카오 프로틴바",
       "img": "img/reel_protein_bar.jpg",
       "alt": "올라 츄이프로틴바 피넛카카오 낱개 여러 개",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsEROV2"
     },
     {
       "key": "chicken_sausage",
@@ -1052,7 +1063,7 @@
       "tagline": "닭가슴살 소시지, 청양고추맛",
       "img": "img/reel_chicken_sausage.jpg",
       "alt": "하림e닭 닭가슴살 소시지 청양고추 냉동 팩",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsKGKGW"
     },
     {
       "key": "almond",
@@ -1069,7 +1080,7 @@
       "tagline": "고소하게 구운 아몬드 그대로",
       "img": "img/reel_almond.jpg",
       "alt": "투데이넛 구운아몬드 봉지와 아몬드",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsORzYy"
     },
     {
       "key": "oatmeal",
@@ -1086,7 +1097,7 @@
       "tagline": "끓이기 3분이면 아침 완성",
       "img": "img/reel_oatmeal.jpg",
       "alt": "퀘이커 오트밀 오리지널 통",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsTSv1M"
     },
     {
       "key": "boiled_egg",
@@ -1103,7 +1114,7 @@
       "tagline": "껍질만 까면 되는 간식",
       "img": "img/reel_boiled_egg.jpg",
       "alt": "곰곰 맥반석 구운란 포장과 달걀",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcsZAxqK"
     },
     {
       "key": "dryou_bar",
@@ -1120,7 +1131,7 @@
       "tagline": "한입 크기라 들고 다니기 편해요",
       "img": "img/reel_dryou_bar.jpg",
       "alt": "닥터유 프로단백질바 크런치 한입쏙 포장",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcs2Q404"
     },
     {
       "key": "marble_board",
@@ -1137,7 +1148,7 @@
       "tagline": "향균 마블 소재, 헹구면 끝",
       "img": "img/reel_marble_board.jpg",
       "alt": "락앤락 향균 마블 도마",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcs6X6Oq"
     },
     {
       "key": "scotch_sponge",
@@ -1154,7 +1165,7 @@
       "tagline": "코팅팬도 긁지 않는 수세미",
       "img": "img/reel_scotch_sponge.jpg",
       "alt": "스카치브라이트 제로 스크래치 수세미",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcs9W3gG"
     },
     {
       "key": "airfryer_foil",
@@ -1171,7 +1182,7 @@
       "tagline": "깔고 굽고 버리면 설거지 끝",
       "img": "img/reel_airfryer_foil.jpg",
       "alt": "프로그 무표백 에어프라이어 종이호일 원형 팩",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOctf1eaO"
     },
     {
       "key": "egg_steamer",
@@ -1188,7 +1199,7 @@
       "tagline": "반숙·완숙 한 번에",
       "img": "img/reel_egg_steamer.jpg",
       "alt": "필립스 에그 쿠커 계란찜기",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOctjssxg"
     },
     {
       "key": "chaekal",
@@ -1205,7 +1216,7 @@
       "tagline": "샐러드 채소 채썰기 10초",
       "img": "img/reel_chaekal.jpg",
       "alt": "노노지 양배추 채칼",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcTQW7zg"
     },
     {
       "key": "zipper_bag",
@@ -1222,7 +1233,7 @@
       "tagline": "크기 4종 혼합, 소분이 쉬워져요",
       "img": "img/reel_zipper_bag.jpg",
       "alt": "코멧 더블지퍼백 4종 세트 상자",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcTUvghE"
     },
     {
       "key": "kitchen_scale",
@@ -1239,7 +1250,7 @@
       "tagline": "1g 단위로 재는 스테인리스 저울",
       "img": "img/reel_kitchen_scale.jpg",
       "alt": "스테인리스 디지털 주방저울",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcTWYuMS"
     },
     {
       "key": "airtight_set",
@@ -1256,7 +1267,7 @@
       "tagline": "냉장고 정리가 한 번에",
       "img": "img/reel_airtight_set.jpg",
       "alt": "이지앤프리 블랙락 밀폐용기 8종 세트",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcT2g1Ya"
     },
     {
       "key": "mini_chopper",
@@ -1273,7 +1284,7 @@
       "tagline": "버튼 하나로 마늘·양파 다지기",
       "img": "img/reel_mini_chopper.jpg",
       "alt": "무선 미니 전동 다지기와 유리 용기",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcT8PQLk"
     },
     {
       "key": "silicone_tools",
@@ -1290,7 +1301,7 @@
       "tagline": "코팅팬에 안 긁는 실리콘 도구",
       "img": "img/reel_silicone_tools.jpg",
       "alt": "르메이드 실리콘 조리도구 7종 세트",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUd5Af6"
     },
     {
       "key": "homestar_mold",
@@ -1307,7 +1318,7 @@
       "tagline": "바르고 기다렸다 닦으면 끝",
       "img": "img/reel_homestar_mold.jpg",
       "alt": "홈스타 바르는 곰팡이 싹 세정제 튜브",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUkxcAe"
     },
     {
       "key": "pink_power",
@@ -1324,7 +1335,7 @@
       "tagline": "뿌리고 닦기만, 욕실 청소",
       "img": "img/reel_pink_power.jpg",
       "alt": "홈스타 핑크파워 욕실 클리너 스프레이",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUqoV1F"
     },
     {
       "key": "spray_mop",
@@ -1341,7 +1352,7 @@
       "tagline": "물통 없이 스프레이로 밀기",
       "img": "img/reel_spray_mop.jpg",
       "alt": "스프레이 밀대걸레와 극세사 패드",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUuPUVU"
     },
     {
       "key": "magic_block",
@@ -1358,7 +1369,7 @@
       "tagline": "물만 적셔 문지르면 끝",
       "img": "img/reel_magic_block.jpg",
       "alt": "매직블럭 스펀지 봉지와 블럭",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUy0Kdw"
     },
     {
       "key": "downy",
@@ -1375,7 +1386,7 @@
       "tagline": "초고농축 한 번에 오래 쓰는 향",
       "img": "img/reel_downy.jpg",
       "alt": "다우니 호텔 컬렉션 미스티크 리필 팩",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUF0Sbc"
     },
     {
       "key": "dehumid_hanger",
@@ -1392,7 +1403,7 @@
       "tagline": "옷장에 걸어만 두면 습기 흡수",
       "img": "img/reel_dehumid_hanger.jpg",
       "alt": "물먹는뽀송 옷걸이형 제습제 낱개",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUM8Teu"
     },
     {
       "key": "static_duster",
@@ -1409,7 +1420,7 @@
       "tagline": "밀대에 끼워 먼지 싹",
       "img": "img/reel_static_duster.jpg",
       "alt": "스카치브라이트 정전기 청소포 200매 상자",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUTfp7s"
     },
     {
       "key": "glass_tissue",
@@ -1426,7 +1437,7 @@
       "tagline": "뿌리고 닦는 두 단계를 하나로",
       "img": "img/reel_glass_tissue.jpg",
       "alt": "스카트 유리 거울 세정 청소티슈 팩",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUV0fKK"
     },
     {
       "key": "dye_sheet",
@@ -1443,7 +1454,7 @@
       "tagline": "한 장이면 이염 걱정 줄어요",
       "img": "img/reel_dye_sheet.jpg",
       "alt": "코멧 홈 이염방지 세탁시트 200매 상자",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcUZjA1A"
     },
     {
       "key": "drain_cleaner",
@@ -1460,9 +1471,12 @@
       "tagline": "붓고 물만 부으면 배수구 정리",
       "img": "img/reel_drain_cleaner.jpg",
       "alt": "원샷 초강력 배수구 클리너 4개 포장",
-      "link": ""
+      "link": "https://link.coupang.com/a/jAOcU5JLQi"
     }
   ];
+
+  /* 목록 순서대로 두 자리 상품 번호(01~50)를 붙입니다. */
+  ITEMS.forEach(function(it, i){ it.num = String(i + 1).padStart(2, "0"); });
 
   /* 카테고리 탭 — 상품이 없는 카테고리도 탭에 남겨 둡니다(빈 상태 안내). */
   var CATS = ["전체", "고기·수산", "간편식·안주", "다이어트·간식", "주방꿀템", "생활·청소"];
@@ -1491,7 +1505,9 @@
 
   if(LINK_READY){
     sub2.textContent = "영상 속 꿀템을 탭하면 쿠팡 상품으로 이동해요";
-    linkNote.innerHTML = "쿠팡 파트너스 링크는 <b>tokki3</b> 채널로 연결되어 있어요.";
+    var linkedCount = ITEMS.filter(function(it){ return !!it.link; }).length;
+    linkNote.innerHTML = "쿠팡 파트너스 링크는 <b>tokki3</b> 채널로 연결되어 있어요." +
+      (linkedCount < ITEMS.length ? " 링크가 없는 상품은 <b>복사</b>로 제품명을 복사해 쿠팡에서 찾아볼 수 있어요." : "");
   }
 
   function norm(s){
@@ -1530,9 +1546,20 @@
   });
 
   /* ---------- match ---------- */
+  function numQuery(q){
+    var m = q.match(/^#?(\d{1,2})번?$/);
+    if(!m) return null;
+    var n = parseInt(m[1], 10);
+    if(n < 1 || n > ITEMS.length) return null;
+    return String(n).padStart(2, "0");
+  }
   function matches(it){
-    if(activeCat !== "전체" && it.cat !== activeCat) return false;
     var q = norm(query);
+    if(q){
+      var nq = numQuery(q);
+      if(nq) return it.num === nq;       /* 번호(01~50) 검색은 카테고리와 상관없이 해당 상품만 */
+    }
+    if(activeCat !== "전체" && it.cat !== activeCat) return false;
     if(!q) return true;
     var hay = norm([it.name, it.hook, it.cat, it.desc, it.tagline, it.facts.join(" ")].join(" "));
     return hay.indexOf(q) !== -1;
@@ -1547,6 +1574,7 @@
   function card(it){
     var el = document.createElement("article");
     el.className = "card";
+    el.dataset.num = it.num;
 
     /* --- 9:16 릴스 타일 --- */
     var tile;
@@ -1560,7 +1588,7 @@
       tile.type = "button";
     }
     tile.className = "reel";
-    tile.setAttribute("aria-label", it.name + " — 쿠팡에서 보기");
+    tile.setAttribute("aria-label", it.num + "번 " + it.name + " — 쿠팡에서 보기");
 
     var img = document.createElement("img");
     img.src = it.img;
@@ -1570,6 +1598,12 @@
     img.width = 720;
     img.height = 1280;
     tile.appendChild(img);
+
+    var numBadge = document.createElement("span");
+    numBadge.className = "num";
+    numBadge.textContent = it.num;
+    numBadge.setAttribute("aria-hidden", "true");
+    tile.appendChild(numBadge);
 
     var ov = document.createElement("span");
     ov.className = "ov";
